@@ -1,0 +1,143 @@
+Ahmedabad University
+Winter Semester 2025-2026
+
+CSE623 - Theory of Machine Learning
+Project Report Week 4
+
+Automated Multi-Parametric MRI
+Segmentation of Post-Treatment Glioma
+Sub-regions
+using Classical Machine Learning and Active Contours
+Project Report Week 4
+Group Name: Eureka
+Team Members
+
+AU ID
+
+Param Shah
+
+AU2340192
+
+Pratham Sandesara
+
+AU2340239
+
+Shreya Godhani
+
+AU2340266
+
+Devarshi Limbasiya
+
+AU2340224
+
+Aarohi Shah
+
+AU2340141
+
+Submitted To: Prof. Mehul Raval
+Date of Submission: 14/03/2026
+
+Ahmedabad University
+Winter Semester 2025-2026
+
+CSE623 - Theory of Machine Learning
+Project Report Week 4
+
+1. Objective of Week 4
+The objective of Week 4 was to improve the quality of tumor segmentation predictions
+by identifying and removing outlier voxels from the predicted tumor masks. In earlier
+experiments, the segmentation output contained several scattered false-positive voxels
+that did not correspond to real tumor regions.
+These outliers were primarily caused by similarities in intensity values between tumor
+tissue and surrounding brain structures. Therefore, this week’s work focused on applying
+filtering techniques to remove isolated predictions and generate more spatially consistent
+tumor masks.
+2. Problem Analysis
+The Random Forest classifier predicts tumor labels independently for each voxel based
+on extracted features. While this method captures voxel-level characteristics effectively,
+it does not enforce spatial continuity.
+As a result, the predicted masks sometimes contain small disconnected voxel clusters
+that appear randomly across the brain volume. Since true tumor regions generally form
+continuous structures, such scattered clusters can be treated as outliers.
+Removing these outliers is an important step toward improving the reliability and
+interpretability of the segmentation results.
+3. Outlier Identification Strategy
+To detect and remove outliers, spatial connectivity analysis was applied to the predicted
+tumor masks. The predicted segmentation results were examined to identify connected
+components representing groups of neighboring tumor voxels.
+The assumption behind this approach is that genuine tumor regions form relatively
+large connected structures, while incorrect predictions appear as very small isolated components.
+The implemented strategy involved:
+• Identifying connected components in the predicted tumor mask
+• Measuring the size of each connected region
+• Removing components whose size falls below a defined threshold
+• Retaining only spatially consistent tumor regions
+This method helps reduce noise while preserving major tumor structures.
+
+Ahmedabad University
+Winter Semester 2025-2026
+
+CSE623 - Theory of Machine Learning
+Project Report Week 4
+
+4. Implementation
+The outlier removal process was integrated as a post-processing step within the segmentation pipeline. The following procedure was used:
+• Generate voxel-level tumor predictions using the trained Random Forest classifier
+• Convert predictions into a binary tumor mask
+• Perform connected component analysis on the mask
+• Compute the size of each detected component
+• Remove components smaller than the defined voxel threshold
+• Produce the refined segmentation mask
+This approach aims to eliminate noisy predictions and improve spatial coherence in
+the segmentation output.
+5. Dice Score Distribution After Outlier Removal
+To evaluate the effect of the outlier removal process, the Dice Similarity Coefficient was
+computed across the validation dataset.
+Dice =
+
+2|P ∩ G|
+|P | + |G|
+
+where P represents predicted tumor voxels and G represents ground truth tumor
+voxels.
+The Dice score distribution after applying the outlier removal method is shown below.
+
+Ahmedabad University
+Winter Semester 2025-2026
+
+CSE623 - Theory of Machine Learning
+Project Report Week 4
+
+Figure 1: Dice score distribution after applying outlier removal filtering
+6. Observations
+• The filtering process successfully removed many isolated voxel predictions.
+• The predicted masks became visually cleaner after removing small disconnected
+regions.
+• However, aggressive filtering thresholds sometimes removed valid tumor voxels.
+• This resulted in segmentation masks that did not overlap with ground truth tumor
+regions in some cases.
+• Consequently, Dice scores were significantly affected and require further tuning of
+the filtering strategy.
+7. Future Work
+Future improvements will focus on refining the outlier removal process and improving
+segmentation accuracy.
+• Optimizing the connected component threshold
+• Applying morphological operations to maintain tumor continuity
+• Improving feature engineering for better voxel classification
+
+Ahmedabad University
+Winter Semester 2025-2026
+
+CSE623 - Theory of Machine Learning
+Project Report Week 4
+
+• Evaluating segmentation performance on additional MRI samples
+• Exploring hybrid approaches combining classical methods with spatial constraints
+8. Conclusion
+Week 4 focused on identifying and removing outliers from predicted tumor segmentation
+masks. A connected component filtering approach was implemented to remove small
+isolated voxel clusters that do not represent realistic tumor structures.
+While this approach successfully reduced noise in the predicted masks, it also highlighted the challenge of balancing noise removal with preservation of true tumor regions.
+Further optimization of the filtering strategy will be required to achieve better segmentation performance in subsequent stages of the project.
+
+

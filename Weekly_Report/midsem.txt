@@ -1,0 +1,146 @@
+BraTS 2024 Whole Tumor Segmentation using a
+Two-Stage Cascade Random Forest
+Team Name - Eureka : Param Shah, Pratham Sandesara, Shreya Godhani, Devarshi Limbasiya, Aarohi Shah
+Computer Science and Engineering Ahmedabad University, Ahmedabad, India
+CSE623 – Machine Learning
+
+Abstract—Brain tumor segmentation from magnetic resonance
+imaging (MRI) is a crucial task in medical image analysis that
+supports diagnosis, treatment planning, and monitoring of disease
+progression. While recent methods rely heavily on deep learning
+models, they require extensive computational resources and GPU
+acceleration. This work proposes a classical machine learning
+framework for Whole Tumor (WT) segmentation using the BraTS
+2024 Adult Glioma dataset. The system utilizes a Two-Stage
+Cascade Random Forest architecture that separates rapid tumor
+detection from boundary refinement. A set of handcrafted voxel
+descriptors including intensity features, spatial priors, gradient
+responses, and neighbourhood texture statistics are extracted
+from multi-parametric MRI modalities. Experimental evaluation
+on 270 validation cases demonstrates that the proposed approach
+achieves a Mean Dice Score of 0.7704 and a Median Dice Score
+of 0.8027 while operating efficiently on CPU-based environments.
+Index Terms—Brain Tumor Segmentation, BraTS 2024, Random Forest, Cascade Classifier, Feature Engineering, Medical
+Image Analysis
+
+I. I NTRODUCTION
+Brain tumor segmentation plays an important role in clinical
+diagnosis, surgical planning, and monitoring of treatment
+response. Magnetic Resonance Imaging (MRI) provides highresolution visualization of brain structures and is widely
+used to detect abnormal tissue regions. However, manual
+segmentation of tumors from MRI scans is labor intensive and
+dependent on expert radiologists.
+Recent research in medical image segmentation is dominated by deep learning architectures such as U-Net and
+transformer-based models. These methods achieve high accuracy but require large computational resources [1].
+This work investigates an alternative classical machine
+learning framework capable of performing tumor segmentation
+using handcrafted voxel features and Random Forest classifiers. The goal is to segment the Whole Tumor (WT) region
+using multi-parametric MRI modalities from the BraTS 2024
+dataset.
+
+T1 with contrast enhancement (T1Gd)
+T2-weighted MRI
+• FLAIR MRI
+Each case also includes voxel-wise segmentation masks
+identifying tumor regions.
+•
+•
+
+B. Feature Engineering
+A total of 142 voxel-level features were extracted from
+MRI volumes. These features include intensity profiles from
+the four MRI modalities, normalized spatial coordinates, radial distance from the brain centroid, gradient magnitude
+responses, and local neighbourhood statistics computed using
+3D windows.
+Additional contextual features were obtained from flattened
+voxel patches surrounding each voxel, enabling the classifier
+to capture spatial relationships between neighbouring voxels.
+C. Cascade Random Forest Framework
+The segmentation model uses a Two-Stage Cascade Random
+Forest architecture inspired by cascade classifiers used in rapid
+object detection [3].
+Stage 1: Coarse Detector
+The first stage uses a smaller feature set to rapidly identify
+candidate tumor regions while removing obvious background
+voxels. This stage is optimized for high sensitivity.
+Stage 2: Boundary Refiner
+The second stage processes only the candidate voxels produced by Stage 1 and utilizes the full feature set to refine
+tumor boundaries and reduce false positives.
+This cascading approach improves segmentation accuracy
+while maintaining computational efficiency.
+III. R ESULTS
+Segmentation performance was evaluated using the Dice
+Similarity Coefficient (DSC):
+
+II. M ETHODOLOGY
+The proposed segmentation pipeline consists of feature
+extraction, cascade classification, and post-processing stages.
+A. Dataset
+Experiments were conducted using the BraTS 2024 Adult
+Glioma dataset [1]. Each subject includes four MRI modalities:
+• T1-weighted MRI
+
+Dice =
+
+2|P ∩ G|
+|P | + |G|
+
+(1)
+
+where P represents predicted tumor voxels and G represents
+ground truth tumor voxels.
+The evaluation was performed across 270 validation cases.
+The obtained results demonstrate strong overlap between predicted tumor masks and ground truth segmentation.
+
+(a) Dice Score Distribution
+
+(b) Feature Importance
+
+(c)Multi-modal MRI comparisons for patient BraTS-GLI-02914-101 across T1c, T1n, T2f, and T2w modalities.
+TABLE I: Segmentation Performance
+Metric
+Mean Dice Score
+Median Dice Score
+Standard Deviation
+Best Dice Score
+
+Value
+0.7704
+0.8027
+0.1182
+0.9234
+
+IV. D ISCUSSION
+The results demonstrate that classical machine learning
+approaches can achieve strong tumor segmentation performance when supported by extensive feature engineering. The
+cascade classification framework effectively reduces computational overhead by restricting the boundary refinement stage
+to candidate tumor regions.
+Spatial descriptors and neighbourhood voxel patches played
+a significant role in improving segmentation accuracy. These
+contextual features allowed the Random Forest classifier to
+distinguish tumor regions from surrounding healthy tissues.
+[2].
+However, some limitations remain. False positives may
+appear in regions with similar intensity patterns to tumors. Additionally, voxel-wise classification may produce fragmented
+predictions near tumor boundaries.
+Future work may explore incorporating spatial regularization techniques or hybrid models combining classical machine
+learning with lightweight deep learning approaches.
+
+V. C ONCLUSION
+This work presented a classical machine learning framework
+for Whole Tumor segmentation using the BraTS 2024 dataset.
+A Two-Stage Cascade Random Forest architecture combined
+with extensive handcrafted voxel feature extraction enables
+efficient tumor detection and boundary refinement.
+Experimental results demonstrate that the system achieves
+competitive segmentation performance while operating entirely on CPU-based environments. These findings indicate
+that classical machine learning methods remain a viable alternative for medical image segmentation when computational
+resources are limited.
+R EFERENCES
+[1] BraTS 2024 Adult Glioma Dataset, Synapse ID: syn59059776. Available: https://doi.org/10.7303/syn59059776
+[2] F. Pedregosa et al., “Scikit-learn: Machine learning in Python,” Journal
+of Machine Learning Research, vol. 12, pp. 2825–2830, 2011.
+[3] P. Viola and M. Jones, “Rapid object detection using a boosted cascade
+of simple features,” Proc. IEEE CVPR, 2001.
+
+

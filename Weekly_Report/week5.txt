@@ -1,0 +1,151 @@
+Ahmedabad University
+Winter Semester 2025-2026
+
+CSE623 - Theory of Machine Learning
+Project Report Week 5
+
+Automated Multi-Parametric MRI
+Segmentation of Glioma Sub-regions
+using Classical Machine Learning
+Project Report Week 5
+Group Name: Eureka
+Team Members
+
+AU ID
+
+Param Shah
+
+AU2340192
+
+Pratham Sandesara
+
+AU2340239
+
+Shreya Godhani
+
+AU2340266
+
+Devarshi Limbasiya
+
+AU2340224
+
+Aarohi Shah
+
+AU2340141
+
+Submitted To: Prof. Mehul Raval
+Date of Submission: 21/03/2026
+
+Ahmedabad University
+Winter Semester 2025-2026
+
+CSE623 - Theory of Machine Learning
+Project Report Week 5
+
+1. Objective of Week 5
+The objective of Week 5 was to extend the segmentation pipeline from binary tumor
+detection to multi-class tumor sub-region segmentation including Whole Tumor (WT),
+Tumor Core (TC), and Enhancing Tumor (ET).
+2. Background
+WT includes all tumor regions, TC represents the inner tumor, and ET corresponds
+to actively enhancing regions. Multi-class segmentation provides more clinically useful
+information compared to binary segmentation.
+3. Multi-Modal MRI Usage
+Different MRI modalities contribute uniquely:
+• T1: Structural information
+• T1c: Enhancing tumor detection
+• T2: Tumor boundaries
+• FLAIR: Edema (WT)
+4. Problem Formulation
+Voxel labels:
+• 0 – Background
+• 1 – Necrotic
+• 2 – Edema
+• 3 – Enhancing Tumor
+Derived regions:
+• WT = 1,2,3
+• TC = 1,3
+• ET = 3
+
+Ahmedabad University
+Winter Semester 2025-2026
+
+CSE623 - Theory of Machine Learning
+Project Report Week 5
+
+5. Model Extension
+A multi-class Random Forest was trained using a cascade approach:
+• Stage 1: WT detection
+• Stage 2: TC and ET refinement
+6. Dice Score Distribution
+
+Figure 1: Dice score distribution for WT, TC, and ET
+WT achieved the highest performance ( 0.75), TC followed closely ( 0.74), while ET
+showed lower accuracy ( 0.43) due to class imbalance and small region size.
+
+Ahmedabad University
+Winter Semester 2025-2026
+
+CSE623 - Theory of Machine Learning
+Project Report Week 5
+
+7. T2-weighted MRI Results
+
+Figure 2: T2w segmentation comparison: Raw, Ground Truth, Prediction, and Overlap
+T2 effectively highlights tumor boundaries and edema regions, resulting in strong WT
+segmentation.
+
+Ahmedabad University
+Winter Semester 2025-2026
+
+CSE623 - Theory of Machine Learning
+Project Report Week 5
+
+8. T1c MRI Results
+
+Figure 3: T1c segmentation comparison highlighting enhancing tumor regions
+T1c plays a critical role in detecting enhancing tumor regions (ET).
+
+Ahmedabad University
+Winter Semester 2025-2026
+
+CSE623 - Theory of Machine Learning
+Project Report Week 5
+
+9. T1 MRI Results
+
+Figure 4: T1 segmentation comparison
+T1 provides structural context but contributes less to distinguishing tumor sub-regions.
+
+Ahmedabad University
+Winter Semester 2025-2026
+
+CSE623 - Theory of Machine Learning
+Project Report Week 5
+
+10. FLAIR MRI Results
+
+Figure 5: FLAIR segmentation comparison highlighting edema regions
+FLAIR is highly effective for identifying edema and improves WT segmentation.
+11. Observations
+• WT and TC segmentation are strong and consistent
+• ET is challenging due to smaller size
+• Multi-modal features significantly improve performance
+• Cascade approach reduces false positives
+12. Challenges
+• Class imbalance (ET)
+
+Ahmedabad University
+Winter Semester 2025-2026
+
+CSE623 - Theory of Machine Learning
+Project Report Week 5
+
+• Overlap between TC and surrounding tissue
+• Error propagation from cascade stages
+13. Conclusion
+Week 5 successfully transitioned from binary to multi-class segmentation. The system
+effectively segments WT and TC, while ET remains challenging. Multi-modal MRI and
+cascade classification proved essential for improving segmentation quality.
+
+
